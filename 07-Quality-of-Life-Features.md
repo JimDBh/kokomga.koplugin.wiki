@@ -17,6 +17,6 @@ The plugin automatically configures the reading order to Right-to-Left (RTL) for
 
 If you already have books manually copied (side-loaded) to your e-reader, you can link them directly to their corresponding entries on your Komga server.
 
-* **Manual Matching**: Simply use the "Match Current Book" action in the menu. This opens a search screen pre-populated with the file name to find the book on your Komga server.
+* **Manual Matching**: Simply use the "Manual Match Current Book" action in the menu. This opens a search screen pre-populated with the file name to find the book on your Komga server.
 * **Persistent Link**: Once matched, the book is permanently linked to your server. Future sessions will automatically recognize the book's server identity.
 

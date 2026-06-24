@@ -10,7 +10,7 @@ To ensure that progress is updated for the correct books, the plugin links your 
 
 * **Automatic Linking**: Any book downloaded directly through the plugin's catalog browser is permanently linked to your Komga server from the start.
 * **Manual Linking (Sideloaded Books)**: For files you transfer manually (such as over USB):
-  * **Via the Menu**: While the book is open, open the KOReader top menu, go to the **Search Tab** (magnifying glass) -> **`kokomga`** -> **Match Current Book**.
+  * **Via the Menu**: While the book is open, open the KOReader top menu, go to the **Search Tab** (magnifying glass icon) -> **`kokomga`** -> **Manual Match Current Book**.
   * **Via Gestures or Buttons**: You can map a gesture, tap zone, or physical button to trigger **Manual Komga Sync** in KOReader's settings.
   * *The plugin will search your Komga server using the book's filename and directory to find and link the correct match.*
 
