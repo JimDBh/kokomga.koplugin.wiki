@@ -35,7 +35,6 @@ If you prefer not to enter your password on your e-reader, you can generate an A
 
 ## Troubleshooting Connection Issues
 
-* **Check Wi-Fi**: Ensure your KOReader device is connected to the same local network as your Komga server.
-* **Verify Server Address**: Make sure to include the protocol (`http://` or `https://`) and the port number (e.g., `:8080`) in the Server URL.
-* **Secure Connections (HTTPS)**: If your server uses a secure HTTPS connection, the plugin fully supports it out-of-the-box.
+* **Check Wi-Fi**: Ensure your device has an active internet connection (and is connected to the same local network if your server is hosted locally).
+* **Verify Server URL**: Make sure to include the protocol (`http://` or `https://`) and, if necessary, the port number (e.g., `:8080`).
 
