@@ -9,7 +9,7 @@ Additional features to streamline your reading experience.
 The plugin automatically configures the reading order to Right-to-Left (RTL) for manga and books linked to your Komga server. 
 
 * **Automatic Detection**: When you open any book that has been matched with your Komga library, the reading direction is adjusted to RTL for comfortable manga reading.
-* **Customizable**: You can enable or disable this automatic behavior at any time via the plugin settings (**Auto RTL** / `auto_rtl_direction`).
+* **Customizable**: You can enable or disable this automatic behavior at any time: open the KOReader menu, go to the **Search Tab** (magnifying glass icon) -> **`kokomga`** -> **Options** -> toggle **Auto RTL for Komga books**.
 
 ---
 
