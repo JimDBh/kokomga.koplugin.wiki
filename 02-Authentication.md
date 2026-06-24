@@ -24,8 +24,8 @@ If you prefer not to enter your password on your e-reader, you can generate an A
 
 ### How to set up manually:
 1. Log into your Komga server via your web browser.
-2. Go to **Account Settings** (your avatar) -> **API Keys**.
-3. Generate a new API Key (e.g., name it "KOReader").
+2. Go to **My account** -> **API keys**.
+3. Click the **+** button to generate a new API Key (e.g., name it "KOReader").
 4. On your KOReader device, tap the top of your screen to open the menu, go to the **Search Tab** (magnifying glass icon), and tap **`kokomga`**.
 5. Tap **Server Setup**:
    * Tap **Server URL**, enter your server's address, and tap **Save**.
