@@ -12,13 +12,3 @@
 6. [**Next Chapter Flow**](06-Next-Chapter-Flow) — Seamless end-of-book Transitions, next book lookups, and auto-download prompts.
 7. [**Quality of Life Features**](07-Quality-of-Life-Features) — Auto Right-to-Left (RTL) layout, cover cache controls, and cache cleaning.
 
----
-
-## Architecture Overview
-
-The plugin operates asynchronously within KOReader's main UI loop:
-* **`main.lua`**: Main entry point, settings manager, and event hooks.
-* **`core/api.lua`**: Abstracts connection/requests to the Komga REST API.
-* **`core/cache.lua`**: Handles local persistence of cover thumbnails and metadata timestamps.
-* **`core/sync.lua`**: Tracks reading progress, handles next book endpoints, and manages the offline dirty state.
-* **`ui/`**: E-Ink responsive UI widgets for lists, grids, and settings.
