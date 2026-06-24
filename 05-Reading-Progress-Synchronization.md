@@ -1,14 +1,12 @@
 # Reading Progress Synchronization
 
-# Reading Progress Synchronization
-
 The plugin seamlessly synchronizes your reading progress with your Komga server by integrating directly with KOReader's native progress synchronization (**`kosync`**) plugin.
 
 ---
 
 ## Automatic Progress Syncing
 
-Once a book is linked, the plugin hooks into `kosync` to automatically pull your latest reading progress from the Komga server when you open a book, and send your updated progress back to the server when you close or suspend it.
+Once a book is linked, the plugin hooks into `kosync` to automatically pull your latest reading progress from the Komga server when you open a book, and send your updated progress back to the server when you close or suspend it. It also sends progress updates periodically every few pages while reading, depending on your configured interval.
 
 ---
 
