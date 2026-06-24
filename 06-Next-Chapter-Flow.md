@@ -17,13 +17,6 @@ Depending on whether that next book is already on your e-reader, here is what ha
 ### 2. The next book is not yet on your device:
 * If you have an active Wi-Fi connection, a prompt will offer to **Download & Open** the next chapter.
 * Tap yes, and the plugin will download the book in the background, automatically add its book metadata, and open it immediately so you can jump right in.
-* If you do not have a Wi-Fi connection, the plugin will gently let you know that a network connection is required to fetch the next chapter.
-
----
-
-## Reaching the End of a Series
-
-If there are no more books left in the series on your server, KOReader will display its standard "End of Document" screen.
 
 ---
 
