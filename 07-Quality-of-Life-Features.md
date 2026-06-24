@@ -1,43 +1,25 @@
 # Quality of Life Features
 
-Configuration settings for e-ink layouts, network optimization, and local image cache management.
+Additional tools and configurations to streamline your reading experience and integrate side-loaded books.
 
 ---
 
-## 1. Auto RTL for Komga books (`auto_rtl_direction`)
+## 1. Auto RTL (Right-to-Left) Direction
 
-Automatically configures the reading order for books linked to your Komga server.
+The plugin automatically configures the reading order to Right-to-Left (RTL) for manga and books linked to your Komga server. 
 
-### How it works:
-* On document open, if the book is linked to a book ID on your Komga server, the reading order is set to Right-to-Left (RTL):
-  ```lua
-  ui.view:onToggleReadingOrder(true)
-  ```
-* This preference is saved directly to the document's sidecar (`.sdr`) settings:
-  ```lua
-  ui.doc_settings:saveSetting("inverse_reading_order", true)
-  ```
+### What you see and do:
+* **Automatic Detection**: When you open any book that has been matched with your Komga library, the reading direction is instantly adjusted to RTL for comfortable manga reading.
+* **Persistent Setting**: This preference is automatically saved to the document's local settings folder (`.sdr`), so your reading flow is never interrupted.
 
 ---
 
-## 2. Cover Caching & "Clean Cache"
+## 2. Side-Loaded Book Matching
 
-Cover thumbnails are cached inside `komga_covers/` in your KOReader data folder to reduce bandwidth and speed up list loading.
+If you already have books manually copied (side-loaded) to your e-reader, you can link them directly to their corresponding entries on your Komga server.
 
-### Cache Validation:
-The plugin uses the `lastModified` timestamp from Komga API responses to validate cached covers:
-```lua
-if self.plugin.settings.never_update_covers or cache.covers[cache_key] == lastModifiedString then
-    return local_path -- Loads cached image instantly
-end
-```
+### What you see and do:
+* **Manual Matching**: Simply use the "Match Current Book" action in the menu. This opens a search screen pre-populated with the file name to find the book on your Komga server.
+* **Persistent Link**: Once matched, the plugin writes the unique Komga Book ID and series metadata directly to a `custom_metadata.lua` file inside your document's `.sdr` directory.
+* **Instant Fallback**: In future sessions or if the local cache is cleared, the plugin automatically reads this local sidecar file to immediately resolve the book's identity on your Komga server without requiring a new server search.
 
-### The "Clean Cache" Option:
-Wipes all local cover metadata timestamps stored in settings (`self.plugin.settings.library_metadata_cache = {}`) and forces a full re-fetch of all covers from the server on next load.
-
----
-
-## 3. Network & Performance Settings
-
-* **Cache Covers** (`cache_covers`): Toggle downloaded covers entirely. If disabled, a fast text-only browser list is rendered.
-* **Never Update Cached Covers** (`never_update_covers`): When checked, the plugin skips server timestamp validation and always loads the cached cover from local storage if available.
