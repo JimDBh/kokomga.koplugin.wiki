@@ -4,13 +4,13 @@
 
 ## Table of Contents
 
-1. [**Installation Guide**](01-Installation.md) — How to deploy the plugin to your KOReader device.
-2. [**Authentication & Server Setup**](02-Authentication.md) — Connect securely using Auto-Generated API Keys or manual credentials.
-3. [**Browser & Catalog UI**](03-Browser-UI.md) — Layout configuration (List vs. Grid mode), pagination, and E-Ink friendly visual badges.
-4. [**Downloads & Bulk Actions**](04-Downloads-and-Bulk-Actions.md) — File management, folder structures, cover image retrieval, and page-based downloading.
-5. [**Reading Progress Synchronization**](05-Reading-Progress-Synchronization.md) — Native `kosync` interception, background updates, and offline caching.
-6. [**Next Chapter Flow**](06-Next-Chapter-Flow.md) — Seamless end-of-book Transitions, next book lookups, and auto-download prompts.
-7. [**Quality of Life Features**](07-Quality-of-Life-Features.md) — Auto Right-to-Left (RTL) layout, cover cache controls, and cache cleaning.
+1. [**Installation Guide**](01-Installation) — How to deploy the plugin to your KOReader device.
+2. [**Authentication & Server Setup**](02-Authentication) — Connect securely using Auto-Generated API Keys or manual credentials.
+3. [**Browser & Catalog UI**](03-Browser-UI) — Layout configuration (List vs. Grid mode), pagination, and E-Ink friendly visual badges.
+4. [**Downloads & Bulk Actions**](04-Downloads-and-Bulk-Actions) — File management, folder structures, cover image retrieval, and page-based downloading.
+5. [**Reading Progress Synchronization**](05-Reading-Progress-Synchronization) — Native `kosync` interception, background updates, and offline caching.
+6. [**Next Chapter Flow**](06-Next-Chapter-Flow) — Seamless end-of-book Transitions, next book lookups, and auto-download prompts.
+7. [**Quality of Life Features**](07-Quality-of-Life-Features) — Auto Right-to-Left (RTL) layout, cover cache controls, and cache cleaning.
 
 ---
 
