@@ -1,52 +1,46 @@
 # Downloads & Bulk Actions
 
-Automated file downloading, organization, folder covers, and metadata populating.
+The plugin offers fully automated downloading and file management, keeping your books perfectly organized and populated with complete details.
 
 ---
 
-## Download Destination & Directory Structure
+## Where Books are Saved
 
-1. **Base Directory**: Defaults to the KOReader **Home Directory**. Can be overridden via Settings -> **Custom Download Directory**.
-2. **Series Subfolders**: If `download_to_subfolder` is enabled (default: true), downloads are grouped under their series name:
-   ```text
-   Download Directory/
-   └── [Series Title]/
-       ├── Book 1.cbz
-       └── Book 2.cbz
-   ```
-3. **Naming & Formats**: Invalid filesystem characters are stripped (`/ \ : * ? " < > |`). Extensions are mapped dynamically from server MIME-types (e.g. EPUB, PDF, CBZ, CBR).
+By default, the plugin downloads files directly to your KOReader **Home Directory**. 
+
+* **Custom Save Location**: You can change this to any folder on your device by going to the plugin's **Settings** menu and selecting **Custom Download Directory**.
+* **Series Folder Organization**: To keep your storage neat, books are automatically grouped into subfolders named after their series (e.g., `Download Directory/My Manga Series/Book 1.cbz`). You can toggle this option in the Settings menu if you prefer all books to be saved in a single folder.
 
 ---
 
-## Series Folder Cover Images
+## Automatic Folder Cover Art
 
-To enable series-level cover art in KOReader's local folder view (e.g., CoverBrowser plugin):
-* When a book is downloaded, the plugin checks if a cover image (e.g., `.cover.jpg` or `.cover.png`) already exists in the series subfolder.
-* If missing, it fetches the series thumbnail from `/api/v1/series/{id}/thumbnail` and saves it as a hidden file (e.g., `.cover.jpg`).
-
----
-
-## Automated Metadata Injection
-
-Upon successful download, book metadata is written to KOReader's local sidecar (`.sdr`) settings:
-* **Title & Description**
-* **Series Title & Index (Volume/Number)**
-* **Authors (Writers, Pencillers, Editors, etc.)**
-
-KOReader will parse and display this metadata instantly without needing to extract embedded tags from the file.
+To make KOReader's local folder view look stunning, the plugin automatically handles folder covers:
+* When you download a book, the plugin checks if a cover image for that series' folder is already on your device.
+* If a cover is missing, it automatically fetches the series thumbnail from your Komga server and saves it into the folder. This allows local file browser plugins (like CoverBrowser) to instantly show beautiful artwork for your folders.
 
 ---
 
-## Bulk Downloads
+## Instant Book Details (Metadata)
 
-Long-press a book in the browser catalog to access bulk actions:
+When a book is downloaded, the plugin automatically pre-populates its metadata. This includes:
+* **Book Title & Summary**
+* **Series Name & Index (Volume or Chapter Number)**
+* **Authors & Artists**
 
-1. **Download Selected**: Downloads manually checked books.
-2. **Download Remaining**:
-   * Computes the index boundaries of the current page:
-     ```lua
-     local start_idx = math.max(1, (page_num - 1) * p.page_size + 1)
-     local end_idx = math.min(#self.item_table, page_num * p.page_size)
-     ```
-   * Identifies and skips books already fully downloaded to prevent duplicates.
-   * Downloads all remaining books on that page in the background.
+Because this information is saved directly with the book, KOReader displays full book details instantly without you having to manually configure or extract tags.
+
+---
+
+## Bulk Page Downloads
+
+To save time, you can download multiple books at once directly from the catalog browser:
+
+1. **Check/Select Books**: Tap the cover image of multiple books in the browser to select them (a checkmark overlay will appear).
+2. **Access the Bulk Menu**: Hold down (long-press) any book cover to bring up the bulk actions list.
+3. **Choose an Action**:
+   * **Download Selected**: Downloads only the books you manually checked.
+   * **Download Remaining**: Downloads all remaining books on the current page that aren't already on your device (automatically skips files you have already downloaded to avoid duplicates).
+
+All downloads happen in the background, allowing you to continue browsing.
+

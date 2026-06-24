@@ -1,22 +1,35 @@
 # Next Chapter Flow
 
-## How It Works
-
-When reaching the final page of a document and attempting a page turn, KOReader triggers `onEndOfBook`. `kokomga` intercepts this event and runs the following sequence:
-
-1. **Check for Next Book**: The plugin queries Komga's next book endpoint:
-   ```text
-   GET /api/v1/books/{id}/next
-   ```
-2. **Evaluate Local Availability**:
-   * **If the next book is downloaded locally**: A prompt asks if you want to **Open Next Chapter**. If accepted, KOReader loads the next file instantly.
-   * **If the next book is NOT downloaded**: A prompt offers to **Download & Open** the next chapter. If accepted, the file is fetched in the background, metadata is injected into its sidecar (`.sdr`), and the document is opened immediately.
-3. **Handle Series Completion**: If no subsequent book exists, standard KOReader end-of-document behavior takes over.
+To provide a seamless reading experience, the plugin handles transitions between books and chapters automatically, so you never have to interrupt your reading flow.
 
 ---
 
-## Auto-Marking Completed
+## Moving to the Next Book or Chapter
 
-If KOReader's native setting **Auto mark completed on end of book** (`end_document_auto_mark`) is active:
-* The local document summary status is marked as `"complete"`.
-* The plugin instantly pushes a 100% reading progress update to the Komga server.
+When you turn the page past the very last page of a book or chapter, the plugin automatically checks your Komga server to see if there is another book in the series. 
+
+Depending on whether that next book is already on your e-reader, here is what happens:
+
+### 1. The next book is already on your device:
+* A prompt appears on your screen asking if you want to **Open Next Chapter**.
+* Tap yes, and the plugin will immediately open and load the next file so you can continue reading without going back to any menus.
+
+### 2. The next book is not yet on your device:
+* If you have an active Wi-Fi connection, a prompt will offer to **Download & Open** the next chapter.
+* Tap yes, and the plugin will download the book in the background, automatically add its book metadata, and open it immediately so you can jump right in.
+* If you do not have a Wi-Fi connection, the plugin will gently let you know that a network connection is required to fetch the next chapter.
+
+---
+
+## Reaching the End of a Series
+
+If there are no more books left in the series on your server, KOReader will display its standard "End of Document" screen.
+
+---
+
+## Auto-Marking Completed Books
+
+If you have KOReader's **Auto mark completed on end of book** setting turned on:
+* Reaching the end of a book will instantly mark it as 100% complete in your local library.
+* The plugin will immediately sync this 100% completed status to your Komga server so all your devices stay in perfect alignment.
+

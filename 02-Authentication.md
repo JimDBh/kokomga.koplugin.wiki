@@ -1,50 +1,40 @@
 # Authentication & Server Setup
 
-Configure the connection to your Komga server using either **Auto-Generate API Key** or **Manual Setup**.
+To access your Komga library directly on your KOReader device, you need to connect the plugin to your server. You can do this in one of two ways.
 
 ---
 
-## 1. Auto-Generate API Key (Recommended)
+## 1. Standard Login (Recommended)
 
-Temporary credentials are exchanged for a dedicated server API key. Passwords are never persisted on the device.
+This is the easiest and most secure method. You can log in using your normal Komga credentials. 
 
-### API Flow:
-1. Credentials are base64-encoded to form a `Basic` authentication header:
-   ```lua
-   self.auth_header = "Basic " .. encode_base64(username .. ":" .. password)
-   ```
-2. The plugin issues a `POST` request to `/api/v2/users/me/api-keys` with payload `{ comment = "KOReader Client" }`.
-3. The returned API Key and server URL are persisted in `kokomga.lua`. Username and password are deleted from memory.
+### How to log in:
+1. Open the KOReader top menu, go to the **Search Tab** (magnifying glass), and tap **`kokomga`** -> **Settings**.
+2. Enter your **Server URL** (for example, `http://192.168.1.100:8080`).
+3. Enter your **Username** (email address) and **Password**.
+4. Tap **Connect**.
 
----
-
-## 2. Manual Setup
-
-1. In the Komga Web UI, navigate to **Account Settings** -> **API Keys** and generate a key.
-2. In the `kokomga` Settings Menu, input:
-   * **Server URL**: Server path (e.g., `http://192.168.1.100:8080`).
-   * **API Key**: The generated token.
-
-### Authentication Headers
-All API requests utilize the custom `X-API-Key` header or basic fallback:
-```lua
-function KomgaAPI:get_headers()
-    local headers = {
-        ["Accept"] = "application/json",
-        ["Content-Type"] = "application/json"
-    }
-    if self.api_key and self.api_key ~= "" then
-        headers["X-API-Key"] = self.api_key
-    elseif self.auth_header then
-        headers["Authorization"] = self.auth_header
-    end
-    return headers
-end
-```
+> 🔒 **Security Note**: Your password is never saved on your device. The plugin securely sends your credentials to the Komga server to request a unique "API Key" just for your device, and then discards your password from memory.
 
 ---
 
-## Technical Notes
+## 2. Manual API Key Setup
 
-* **Settings Storage**: Configuration is stored in KOReader's settings directory as `kokomga.lua`.
-* **SSL/HTTPS**: Fully supported using KOReader's native `ssl.https` module.
+If you prefer not to enter your password on your e-reader, you can generate an API key from your computer and use it to log in.
+
+### How to set up manually:
+1. Log into your Komga server via your web browser.
+2. Go to **Account Settings** (your avatar) -> **API Keys**.
+3. Generate a new API Key (e.g., name it "KOReader").
+4. On your KOReader device, open the **`kokomga` Settings**.
+5. Enter your **Server URL** and paste the **API Key** you generated.
+6. Tap **Connect**.
+
+---
+
+## Troubleshooting Connection Issues
+
+* **Check Wi-Fi**: Ensure your KOReader device is connected to the same local network as your Komga server.
+* **Verify Server Address**: Make sure to include the protocol (`http://` or `https://`) and the port number (e.g., `:8080`) in the Server URL.
+* **Secure Connections (HTTPS)**: If your server uses a secure HTTPS connection, the plugin fully supports it out-of-the-box.
+
