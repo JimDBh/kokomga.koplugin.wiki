@@ -12,7 +12,7 @@ To open the library catalog:
 3. Tap **`kokomga`** -> **Komga Browser**.
 
 You can browse your collection through these main entry points:
-* **Libraries**: Explore your entire Komga server library structure (e.g., Manga, Light Novels, Comics).
+* **Libraries**: Explore your entire Komga server library structure (e.g., Manga, Comics).
 * **Recently Added**: Check out the newest items added to your server.
 * **On Deck**: Instantly find the next unread book in series you are actively reading.
 
@@ -24,8 +24,7 @@ You can customize how your catalog is displayed to suit your preferences. Toggle
 
 ### 1. List View
 * Displays items in a clean, vertical list.
-* Shows book/series titles, author details, and server reading progress alongside a small cover thumbnail.
-* Perfect for reading long descriptions and detailed status information.
+* Shows book/series titles alongside a cover thumbnail and status overlays.
 
 ### 2. Grid View
 * Displays a grid of book cover thumbnails.
@@ -49,5 +48,4 @@ While browsing, the plugin overlays small, clear indicators directly on the cove
 ## Filtering and Navigation
 
 * **Read Status Filter**: Tap the filter button to display only the books you want to see. You can choose between *Show All*, *Show Unread*, *Show In Progress*, or *Show Read*.
-* **Easy Pagination**: Large, finger-friendly **Previous** and **Next** buttons at the bottom of the screen let you flip through pages effortlessly.
 
