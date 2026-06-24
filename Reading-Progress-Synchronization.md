@@ -10,9 +10,9 @@ To prevent network overhead and incorrect matches, book linking is explicit:
 
 * **Automatic Linking on Download**: Any book downloaded via the `kokomga` catalog browser has its server Book ID saved to the document's sidecar (`.sdr`) settings as `komga_book_id` and cached globally in `matched_books_cache`.
 * **Manual Match**: For books transferred manually (e.g., via USB):
-  1. Open the book in KOReader.
-  2. Open the menu -> **`kokomga`** -> **Manual Match**.
-  3. The plugin queries Komga using the current filename and parent directory name to link the book.
+  * **Option A (Menu)**: Open the book, open the KOReader top menu -> **Search tab** -> **`kokomga`** -> **Manual Match Current Book**.
+  * **Option B (Dispatcher / Gesture)**: Trigger the KOReader Dispatcher action **Manual Komga Sync** (`komga_sync_now`), which can be mapped to gestures, keys, or selected in the Dispatcher action list.
+  * *Both options query Komga using the current filename and parent directory name to establish the link.*
 * **No Background Guessing**: If a book has not been downloaded via the browser or manually matched, the plugin remains inactive for that document.
 
 ---
