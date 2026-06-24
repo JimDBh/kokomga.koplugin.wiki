@@ -15,9 +15,8 @@ By default, the plugin downloads files directly to your KOReader **Home Director
 
 ## Automatic Folder Cover Art
 
-To make KOReader's local folder view look stunning, the plugin automatically handles folder covers:
-* When you download a book, the plugin checks if a cover image for that series' folder is already on your device.
-* If a cover is missing, it automatically fetches the series thumbnail from your Komga server and saves it into the folder. This allows local file browser plugins (like CoverBrowser) to instantly show beautiful artwork for your folders.
+To support file browser plugins (like CoverBrowser) in displaying folder covers, the plugin automatically fetches folder artwork:
+* When you download a book, if the series folder does not have a cover image, the plugin fetches the series thumbnail from your Komga server and saves it into the folder.
 
 ---
 
@@ -42,5 +41,4 @@ To save time, you can download multiple books at once directly from the catalog 
    * **Download Selected**: Downloads only the books you manually checked.
    * **Download Remaining**: Downloads all remaining books on the current page that aren't already on your device (automatically skips files you have already downloaded to avoid duplicates).
 
-All downloads happen in the background, allowing you to continue browsing.
 
