@@ -1,37 +1,36 @@
 # Reading Progress Synchronization
 
-`kokomga` synchronizes your reading state with your Komga server by intercepting KOReader’s native progress sync hooks, queuing offline updates, and pushing progress at regular page intervals.
+`kokomga` synchronizes reading progress with Komga by intercepting KOReader's native sync hooks, queuing updates when offline, and pushing updates at configured intervals.
 
 ---
 
-## 1. How Book Linking Works
+## 1. How Books are Linked
 
-Unlike generic sync plugins that attempt to guess matches in the background (which can trigger network spam and false positives), `kokomga` uses a deliberate and reliable linking model:
+To prevent network overhead and incorrect matches, book linking is explicit:
 
-* **Automatic Linking on Download**: Any book downloaded directly through the `kokomga` catalog browser has its server Book ID instantly written to KOReader's document sidecar file (`.sdr` settings) as `komga_book_id`. It is also stored in the global settings match cache. This ensures the book is permanently and correctly linked to your Komga server.
-* **Manual Match**: For books that you copy to your device manually (e.g., via USB), you can explicitly link them:
+* **Automatic Linking on Download**: Any book downloaded via the `kokomga` catalog browser has its server Book ID saved to the document's sidecar (`.sdr`) settings as `komga_book_id` and cached globally in `matched_books_cache`.
+* **Manual Match**: For books transferred manually (e.g., via USB):
   1. Open the book in KOReader.
-  2. Open the KOReader menu -> **`kokomga`** -> **Manual Match**.
-  3. The plugin will query Komga using the current filename and parent directory name to establish a secure link.
-* **No Unsolicited Guessing**: If a book has not been downloaded via the plugin or manually matched, `kokomga` remains dormant for that book. It does not run background searching routines, keeping your device's battery usage to a minimum.
+  2. Open the menu -> **`kokomga`** -> **Manual Match**.
+  3. The plugin queries Komga using the current filename and parent directory name to link the book.
+* **No Background Guessing**: If a book has not been downloaded via the browser or manually matched, the plugin remains inactive for that document.
 
 ---
 
 ## 2. KOReader `kosync` Interception
 
-If KOReader’s native progress synchronization plugin (`kosync`) is active, `kokomga` hooks into it to provide deep, native integration:
+If KOReader's native progress synchronization plugin (`kosync`) is enabled, `kokomga` intercepts its calls to integrate seamlessly:
 
-* **`getProgress` Interception**: When a book is opened, the plugin intercepts the `kosync:getProgress` call. If your device is online and the book is linked to Komga, it fetches progress directly from the server. If the server has a different progress state, KOReader prompts you to sync or updates silently.
-* **`updateProgress` Interception**: On suspending, page-marking, or closing, it intercepts the `kosync:updateProgress` call and transmits your updated page count to Komga first.
-* **Fallback Safety**: If you are offline, if a book has not been matched, or if a network request fails, the hooks immediately hand control back to KOReader's native `kosync` server, ensuring your progress is still safely queued or synced with your primary progress server.
+* **`getProgress` Hook**: On document open, the plugin intercepts `kosync:getProgress`. If online and matched, it pulls reading state from Komga.
+* **`updateProgress` Hook**: On suspend, page-marking, or closing, it intercepts `kosync:updateProgress` and pushes progress to Komga.
+* **Chained Fallback**: If offline, unmatched, or on network failure, execution falls back immediately to KOReader's native `kosync` handler.
 
 ---
 
-## 3. Periodic Progress Updates & Offline Caching
+## 3. Intervals & Offline Caching
 
-* **Page Interval Sync**: To prevent constant battery-draining network requests on every single page turn, progress is sent based on a page count interval:
-  * **`sync_interval_pages`** (default: 5 pages).
-  * As you read, progress is only pushed to the server when you have read `N` pages since the last sync.
-* **Offline Caching**: If you are reading offline (e.g., traveling without Wi-Fi):
-  * The plugin flags your local progress as **dirty**.
-  * When you reconnect to Wi-Fi, the next network event triggers a silent, automatic progress sync (`onNetworkConnected`), updating your Komga server instantly.
+* **Page Interval Sync**: Progress updates are choked by page intervals to optimize battery:
+  * Updates are pushed only every `sync_interval_pages` pages read (default: 5).
+* **Offline Cache**: If progress cannot be sent (offline):
+  * The local state is marked **dirty**.
+  * A connection listener (`onNetworkConnected`) automatically pushes queued progress once Wi-Fi is restored.

@@ -2,22 +2,21 @@
 
 ## How It Works
 
-When you reach the last page of a book or comic and attempt to turn the page, KOReader triggers an `onEndOfBook` event. `kokomga` intercepts this event and executes the following sequence:
+When reaching the final page of a document and attempting a page turn, KOReader triggers `onEndOfBook`. `kokomga` intercepts this event and runs the following sequence:
 
-1. **Check for Next Book**: The plugin makes an asynchronous API call to your Komga server's "next book" endpoint:
+1. **Check for Next Book**: The plugin queries Komga's next book endpoint:
    ```text
    GET /api/v1/books/{id}/next
    ```
-2. **Evaluate Availability**:
-   * **If the next book is already downloaded locally**: The plugin bypasses standard reader exit prompts and shows a responsive dialog asking if you want to **Open Next Chapter** immediately. If accepted, KOReader loads the next file directly without taking you back to the file manager.
-   * **If the next book is NOT downloaded**: A dialog pops up offering to **Download & Open** the next chapter.
-     * If you select download, the plugin downloads the file in the background, writes the book and series metadata to its sidecar (`.sdr`) file, and automatically launches the newly acquired document when finished.
-3. **Handle Series Completion**: If there is no subsequent book (e.g., you are on the latest volume of the series), the plugin simply lets KOReader show its default end-of-document action.
+2. **Evaluate Local Availability**:
+   * **If the next book is downloaded locally**: A prompt asks if you want to **Open Next Chapter**. If accepted, KOReader loads the next file instantly.
+   * **If the next book is NOT downloaded**: A prompt offers to **Download & Open** the next chapter. If accepted, the file is fetched in the background, metadata is injected into its sidecar (`.sdr`), and the document is opened immediately.
+3. **Handle Series Completion**: If no subsequent book exists, standard KOReader end-of-document behavior takes over.
 
 ---
 
-## Auto-Marking as Completed
+## Auto-Marking Completed
 
-The Next Chapter Flow respects KOReader's native reading settings:
-* Under KOReader's settings, you can toggle **Auto mark completed on end of book**.
-* If enabled, `kokomga` automatically transmits a request to mark the finished book's status as **Read** (100% progress) on your Komga server.
+If KOReader's native setting **Auto mark completed on end of book** (`end_document_auto_mark`) is active:
+* The local document summary status is marked as `"complete"`.
+* The plugin instantly pushes a 100% reading progress update to the Komga server.

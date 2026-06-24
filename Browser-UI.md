@@ -6,59 +6,46 @@ The plugin features an E-Ink optimized catalog browser mapped onto KOReader's na
 
 ## Accessing the Browser
 
-To open the catalog browser:
-1. Tap the top menu of KOReader and select the **Search Tab** (magnifying glass icon).
+1. Open the KOReader top menu -> **Search Tab** (magnifying glass icon).
 2. Tap **`kokomga`** -> **Komga Browser**.
-3. Once loaded, you will see your primary Komga entry points:
-   * **Libraries**: Explore items organized by your Komga libraries.
-   * **Recently Added**: Check books and series that were recently indexed on the server.
-   * **On Deck**: Instantly view the next unread books in the series you are currently reading.
+3. Main entry points:
+   * **Libraries**: Browse by server libraries.
+   * **Recently Added**: New books/series indexed by Komga.
+   * **On Deck**: Next unread books in active series.
 
 ---
 
-## Layout Presentation Modes
+## Layout Modes
 
-The browser can toggle between two primary visual layout modes: **List View** and **Grid View**.
+Toggle layout via the top-left menu icon:
 
 ### 1. List View
-* Displays items as sequential rows with title, series details, reading progress information, and a thumbnail cover.
-* **Layout parameters**: Spacing is designed for readability with elegant horizontal padding on the left and right, and clear, distinct row separator lines (`COLOR_GRAY`) that scale with your device's DPI.
-* **Items per page**: Managed by the `list_rows` setting (default: 5 rows per page).
+* Shows title, series, server reading progress, and a thumbnail cover.
+* Rows separated by thin lines (`COLOR_GRAY`) scaling with DPI.
+* Page size configured via `list_rows` (default: 5).
 
 ### 2. Grid View
-* Displays items in a clean multi-column grid of book covers, showing text overlays at the bottom of each cover cell.
-* **Items per page**: Calculated dynamically as `grid_columns` × `grid_rows` (default: 3 × 3 = 9 items per page).
-
-### Switching Layouts
-You can toggle between List and Grid view at any time from the catalog:
-1. Tap the **Menu Button** (three horizontal lines icon) on the top-left of the browser title bar.
-2. Select **Switch to List View** or **Switch to Grid View**.
-3. The layout and pagination size will recalculate immediately.
+* Grid of covers with text labels at the bottom of each cell.
+* Page size computed dynamically: `grid_columns` × `grid_rows` (default: 3 × 3 = 9).
 
 ---
 
-## Reading Progress & Status Indicators
+## Visual Overlays & Indicators
 
-The browser renders visual indicators directly on the cover thumbnails to help you keep track of your library status at a glance without making unnecessary clicks:
+Renders directly onto book/series covers:
 
-1. **Local Download Status (`↓`)**: 
-   * A small down-arrow overlay appears on the cover if the book file has already been downloaded to your device, signaling that it can be opened instantly offline.
-2. **Reading Status Labels**:
-   * **`New`**: Overlay indicating the book has 0% progress on the server.
-   * **`Done`**: Overlay indicating the book is fully read (100%).
-   * **Page Tracker** (e.g., `45 / 120` or `Page 50`): Shows your current page and total pages as recorded by the server.
+1. **Local Download Status (`↓`)**: Overlay indicating file is stored locally on the device.
+2. **Reading Status**:
+   * **`New`**: Progress is at 0%.
+   * **`Done`**: Progress is at 100%.
+   * **Page Tracker** (e.g., `45 / 120` or `Page 50`): Current progress on the server.
 
 ---
 
 ## Filtering and Pagination
 
-* **Read Status Filter**: Under the browser options, you can filter your lists by reading status:
-  * Show All
-  * Show Unread
-  * Show In Progress
-  * Show Read
-* **Pagination**: Interactive pagination buttons (Previous Page / Next Page) are present at the bottom of the screen. Page-size calculation guarantees that no item is cut off:
+* **Read Status Filter**: Filter catalogs by *Show All*, *Show Unread*, *Show In Progress*, or *Show Read*.
+* **Pagination**: Bottom action buttons (Previous / Next) use dynamic capacity checking:
   ```lua
-  -- The pagination size is determined by the current display mode's capacity:
   local page_size = self:getPageSize(args.cover_type ~= nil)
   ```

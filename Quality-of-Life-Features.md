@@ -1,48 +1,43 @@
 # Quality of Life Features
 
-Configuration options to enhance e-ink reading ergonomics, optimize network usage, and manage local cover image caching.
+Configuration settings for e-ink layouts, network optimization, and local image cache management.
 
 ---
 
-## 1. Auto Right-To-Left (RTL) Direction
+## 1. Auto RTL for Komga books (`auto_rtl_direction`)
 
-For manga and other right-to-left comic layouts, starting a book with the standard left-to-right swipe/tap direction can be disruptive.
+Automatically configures the reading order for books linked to your Komga server.
 
 ### How it works:
-* When **`auto_rtl_direction`** is enabled in the settings menu, `kokomga` monitors every document open event.
-* If the opened book is linked to a book on your Komga server, the plugin automatically toggles the reading direction:
+* On document open, if the book is linked to a book ID on your Komga server, the reading order is set to Right-to-Left (RTL):
   ```lua
   ui.view:onToggleReadingOrder(true)
   ```
-* To prevent you from having to set it again on subsequent opens, it saves this layout preference straight into KOReader's local document sidecar file (`.sdr` settings):
+* This preference is saved directly to the document's sidecar (`.sdr`) settings:
   ```lua
   ui.doc_settings:saveSetting("inverse_reading_order", true)
   ```
-  Now you can start reading right-to-left instantly.
 
 ---
 
-## 2. Image Caching and "Clean Cache"
+## 2. Cover Caching & "Clean Cache"
 
-To preserve battery and render the catalog browser quickly over E-Ink displays, `kokomga` caches downloaded cover thumbnails locally in your device's data directory (specifically inside a folder named `komga_covers/`).
+Cover thumbnails are cached inside `komga_covers/` in your KOReader data folder to reduce bandwidth and speed up list loading.
 
-### Cache Modification Tracking:
-The plugin tracks whether cached covers on your device match the server using the `lastModified` timestamp from the Komga API. 
+### Cache Validation:
+The plugin uses the `lastModified` timestamp from Komga API responses to validate cached covers:
 ```lua
 if self.plugin.settings.never_update_covers or cache.covers[cache_key] == lastModifiedString then
-    return local_path -- Use cached version instantly!
+    return local_path -- Loads cached image instantly
 end
 ```
 
 ### The "Clean Cache" Option:
-If you have updated series cover art on your server and want to force KOReader to reload them, you can use the **Clean Cache** option found in the `kokomga` Settings menu.
-
-* **What it does**: It wipes all recorded cover timestamp/modification metadata stamps in the plugin settings (`self.plugin.settings.library_metadata_cache = {}`) and saves the fresh structure.
-* **Result**: On your next catalog browse, the plugin detects that all cached cover images are untracked, prompting it to download the latest cover thumbnails from the server, cleanly updating your local display.
+Wipes all local cover metadata timestamps stored in settings (`self.plugin.settings.library_metadata_cache = {}`) and forces a full re-fetch of all covers from the server on next load.
 
 ---
 
-## 3. Bandwidth Optimization Settings
+## 3. Network & Performance Settings
 
-* **Cache Covers**: Toggle whether covers are downloaded in the browser at all. Disabling this displays a lightweight text-only list browser, saving bandwidth and rendering pages near-instantly on extremely slow connections.
-* **Never Update Cached Covers**: When active, the plugin bypasses checking the server's modification timestamps. It will always reuse the locally stored cover image if it exists on disk, significantly speeding up list loading and eliminating redundant server requests.
+* **Cache Covers** (`cache_covers`): Toggle downloaded covers entirely. If disabled, a fast text-only browser list is rendered.
+* **Never Update Cached Covers** (`never_update_covers`): When checked, the plugin skips server timestamp validation and always loads the cached cover from local storage if available.
