@@ -19,3 +19,16 @@ If you already have books manually copied (side-loaded) to your e-reader, you ca
 
 * **Manual Matching**: Simply use the "Manual Match Current Book" action in the menu. This opens a search screen pre-populated with the file name to find the book on your Komga server.
 
+---
+
+## 3. KOReader Dispatcher Actions & Gestures
+
+The plugin registers global KOReader Dispatcher actions. This allows you to bind these shortcuts to swipe gestures, corner taps, keyboard hotkeys, or profiles:
+
+* **Browse Komga library (`komga_browse`)**: Launches the native Komga browser directly from either the File Manager or inside a book.
+* **Manual Komga Sync (`komga_sync_now`)**: Triggers a manual sync process for the currently open matched book.
+
+To set up gestures for these actions:
+1. In KOReader, open the top menu and navigate to **Settings** (gear icon) -> **Device** -> **Gestures**.
+2. Select the zone/type of gesture you want to configure (e.g. *Multiswipe* or *Tap corners*).
+3. Find and select the action from the list.
