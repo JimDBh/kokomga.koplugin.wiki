@@ -11,4 +11,5 @@
 5. [**Reading Progress Synchronization**](05-Reading-Progress-Synchronization) — Native `kosync` interception, background updates, and offline caching.
 6. [**Next Chapter Flow**](06-Next-Chapter-Flow) — Seamless end-of-book Transitions, next book lookups, and auto-download prompts.
 7. [**Quality of Life Features**](07-Quality-of-Life-Features) — Auto Right-to-Left (RTL) layout, cover cache controls, and cache cleaning.
+8. [**Bookshelf Integration**](08-Bookshelf-Integration) — Komga shelves in the Bookshelf home screen plugin.
 
