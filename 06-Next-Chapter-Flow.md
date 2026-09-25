@@ -19,14 +19,31 @@ Instead of waiting until you reach the end of a book to download the next chapte
 
 ---
 
-## 2. Moving to the Next Book or Chapter (End-of-Book Transitions)
+## 2. Removing Finished Chapters (Keep the Last N)
 
-When you turn the page past the very last page of a book or chapter, the plugin automatically checks your Komga server to see if there is another book in the series. 
+To keep your device from filling up, the plugin can remove chapters you've finished as you read on.
+
+* **Configuration**: Go to the **Search Tab** -> **`kokomga`** -> **Options** -> Tap **Remove finished chapters** -> Enter a number (e.g. `3`). Enter `0` to keep everything (the default).
+* **How it works**:
+  * When you move on to the next chapter, the plugin keeps the last $N$ chapters of that series, counting the one you just opened, and removes older ones.
+  * For example, with `3`, moving from chapter 4 to chapter 5 keeps chapters 3, 4 and 5 and removes chapter 2 and earlier.
+  * Only chapters marked finished — on Komga, or in KOReader — are removed. A chapter you skipped or left partway through is kept.
+  * Only the book file is removed. Its KOReader data (reading position, highlights, and notes) is kept.
+  * It happens quietly in the background, without interrupting the chapter you're reading, and works offline too.
+
+---
+
+## 3. Moving to the Next Book or Chapter (End-of-Book Transitions)
+
+When you turn the page past the very last page of a book or chapter, the plugin looks up the next book in the series.
+
+* **Remembered next books**: While you read, the plugin remembers which book comes next. At the end of a book it uses that, so the next chapter opens straight away — without asking your Komga server, and even when you're offline.
+* If the next book isn't known yet, the plugin asks your Komga server, which needs a connection.
 
 Depending on whether that next book is already on your e-reader, here is what happens:
 
 ### A. The next book is already on your device (Downloaded)
-* By default, a prompt appears asking if you want to **Open Next Chapter**.
+* By default, a prompt appears asking if you want to **Open Next Chapter**. This works offline too.
 * **Skip end-of-book prompt**: If you want to bypass this popup entirely, you can enable **Skip end-of-book prompt (directly open next book)** in the plugin options. When enabled, KOReader will immediately open the next book without any prompts!
 
 ### B. The next book is not yet on your device
@@ -35,7 +52,7 @@ Depending on whether that next book is already on your e-reader, here is what ha
 
 ---
 
-## 3. Auto-Marking Completed Books
+## 4. Auto-Marking Completed Books
 
 If you have KOReader's **Auto mark completed on end of book** setting turned on:
 * Reaching the end of a book will instantly mark it as 100% complete in your local library.

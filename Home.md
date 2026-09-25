@@ -9,7 +9,7 @@
 3. [**Browser & Catalog UI**](03-Browser-UI) — Layout configuration (List vs. Grid mode), pagination, and E-Ink friendly visual badges.
 4. [**Downloads & Bulk Actions**](04-Downloads-and-Bulk-Actions) — File management, folder structures, cover image retrieval, and page-based downloading.
 5. [**Reading Progress Synchronization**](05-Reading-Progress-Synchronization) — Native `kosync` interception, background updates, and offline caching.
-6. [**Next Chapter Flow**](06-Next-Chapter-Flow) — Seamless end-of-book Transitions, next book lookups, and auto-download prompts.
+6. [**Next Chapter Flow**](06-Next-Chapter-Flow) — Background pre-downloading, removing finished chapters, and seamless end-of-book transitions, even offline.
 7. [**Quality of Life Features**](07-Quality-of-Life-Features) — Auto Right-to-Left (RTL) layout, cover cache controls, and cache cleaning.
-8. [**Bookshelf Integration**](08-Bookshelf-Integration) — Komga shelves in the Bookshelf home screen plugin.
+8. [**Bookshelf Integration**](08-Bookshelf-Integration) — Komga shelves in the Bookshelf home screen plugin, with Komga's sorting, filters, and read-state badges.
 
