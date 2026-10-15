@@ -2,7 +2,7 @@
 
 If you use the [Bookshelf](https://github.com/AndyHazz/bookshelf.koplugin) home screen plugin, `kokomga` can add Komga as a shelf source, so your Komga library appears as a regular Bookshelf shelf.
 
-Requires Bookshelf to be installed and `kokomga` to be connected to your server.
+Requires Bookshelf v5.4.0 or later, and `kokomga` connected to your server.
 
 ---
 
@@ -19,26 +19,23 @@ Choose one list for each shelf:
 * **One-Shots** — every one-shot, by title.
 * **Collections** — your Komga collections.
 
-There are two ways to add one, and both create the same shelf:
+To add one, create or edit a shelf in Bookshelf, tap **Source / grouping**, then choose **Komga** and a list.
 
-* **From Bookshelf**: create or edit a shelf, tap **Source**, then choose **Komga…** and a list.
-* **From kokomga**: open the KOReader menu, go to the **Search Tab** (magnifying glass icon) -> **`kokomga`** -> **Options** -> **Add Komga Shelf to Bookshelf**, and choose a list.
-
-You can add several Komga shelves, one per list. Rename, move, set an icon on, or delete them in Bookshelf like any other shelf.
+You can add several Komga shelves, one per list. Rename, move, hide, or delete them in Bookshelf like any other shelf. A Komga shelf can also sit inside one of Bookshelf's **Shelf of shelves**.
 
 ---
 
 ## 2. Sorting and Filtering
 
-Long-press a Komga shelf to edit it. In place of Bookshelf's own sort and filter options, the editor shows Komga's:
+Long-press a Komga shelf to edit it. Bookshelf shows **Server order** in place of its own sort options, leaves out its Filters row, and adds Komga's options:
 
 * **Komga:** changes which list the shelf shows.
-* **Show:** filters by read status — Unread, In Progress, Completed. Tick any combination, then **Apply**. Every list has it.
-* **All Series** has two more:
+* **All Series** has:
   * **Sort:** title (A–Z or Z–A), recently added, recently updated, recently read, release date, or book count.
-  * **Filter:** read status, library, and publication status (ongoing, ended, hiatus, abandoned). Each takes any combination.
+  * **Filter:** read status (Unread, In Progress, Completed), library, and publication status (ongoing, ended, hiatus, abandoned). Each takes any combination; tick values, then **Apply**.
+* **Every other list** has **Show:**, which filters by read status — Unread, In Progress, Completed. Tick any combination, then **Apply**.
 
-Ticking nothing, or everything, shows everything. Sorting and filtering for All Series are done by Komga, so the shelf still pages through your whole library.
+Ticking nothing, or everything, shows everything. Sorting and filtering for All Series are done by Komga, so the shelf still pages through your whole library. To make a shelf for one library, choose **All Series**, tick that library under **Filter → Library**, and rename the shelf after it.
 
 A series or collection opened from a filtered shelf keeps its read-status filter.
 
@@ -46,9 +43,9 @@ A series or collection opened from a filtered shelf keeps its read-status filter
 
 ## 3. Browsing and Downloading
 
-* **Series** appear as folders. Tap one to see all of its books inside Bookshelf.
+* **Series** appear as folders, with their Komga cover in the shelf's folder style. Tap one to see all of its books inside Bookshelf. The first time you open one, it loads with its covers behind a short **Loading from Komga…** notice.
 * **Collections** appear as folders too. Tap one to see its series, then a series to see its books.
-* **Series badges**: with Bookshelf's folder count badge turned on, each series shows **unread / total**.
+* **Series badges**: they follow Bookshelf's folder badge settings, like a folder on your device. With badges on, each series shows its book count; with the "finished of total" format, books read out of the total (e.g. **8/12**).
 * **Read state**: a fully read series is marked finished, like a finished book. With Bookshelf's **Fade finished books** on, both fade.
 * **Books** show their Komga cover, read progress, and a tick once they are downloaded. Their summary appears in the card at the top of the screen — or the series' summary, when a chapter has none of its own.
 * **Books not downloaded yet**: the first tap previews the book at the top of the screen. Tap it again, or long-press it, to open its details with a **Download & Open** button. The download goes through `kokomga`, so the book is linked to Komga for progress sync and the next-chapter flow.
@@ -63,10 +60,12 @@ A series or collection opened from a filtered shelf keeps its read-status filter
 * The other lists are cached and refreshed from Komga after the cache expiry time set in `kokomga`. Covers are fetched a page at a time, as you browse.
 * **Pull down** on a Komga shelf to refresh it from Komga straight away.
 * When the device is offline, the shelf shows what it has cached.
-* Komga shelves always display as covers.
+* Komga shelves can use any of Bookshelf's views except Spines.
 
 ---
 
 ## 5. Compatibility
 
-Bookshelf has no official way for other plugins to add a shelf source, so this integration hooks into Bookshelf's internals. It was built against Bookshelf v5.1.5. If a future Bookshelf update changes those internals, Komga shelves may stop appearing, but the rest of Bookshelf keeps working.
+Komga joins Bookshelf through Bookshelf's shelf source API, added in Bookshelf v5.4.0, so Komga shelves keep working across Bookshelf updates. With an older Bookshelf, Komga shelves don't appear; update Bookshelf to get them. (`kokomga` 3.0.0 hooked into Bookshelf's internals instead, and was built against Bookshelf v5.1.5.)
+
+If `kokomga` is disabled or not connected to a server, a Komga shelf shows empty, and fills again once `kokomga` is back.
