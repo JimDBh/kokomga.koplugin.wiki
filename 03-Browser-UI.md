@@ -47,5 +47,18 @@ While browsing, the plugin overlays small, clear indicators directly on the cove
 
 ## Filtering and Navigation
 
-* **Read Status Filter**: Tap the filter button to display only the books you want to see. You can choose between *Show All*, *Show Unread*, *Show In Progress*, or *Show Read*.
+* **Read Status Filter**: Tap the top-left menu icon inside a series and choose **Filter Series** to display only the books you want to see (*Unread*, *In Progress*, or *Completed*).
+
+---
+
+## Marking Series & Chapters as Read / Unread
+
+You can update read status directly from the Komga Browser without opening a book:
+
+* **Single Book / Chapter**: Long-press any book or chapter and choose **Mark as Read** or **Mark as Unread**.
+* **Multiple Chapters**: Tap chapters to select them (checkmark overlay), then long-press any chapter and choose **Mark N selected books as Read** or **Unread**.
+* **Entire Series**: Long-press any series entry in a series list—or open the top-left menu while viewing a series—and choose **Mark Series as Read** or **Mark Series as Unread**.
+
+Changes sync immediately with your Komga server, local KOReader `.sdr` sidecars (for already-downloaded books), and Bookshelf's cached progress/tallies.
+
 

@@ -9,11 +9,20 @@ Additional features to streamline your reading experience.
 The plugin automatically configures the reading order to Right-to-Left (RTL) for manga and books linked to your Komga server. 
 
 * **Automatic Detection**: When you open any book that has been matched with your Komga library, the reading direction is adjusted to RTL for comfortable manga reading.
-* **Customizable**: You can enable or disable this automatic behavior at any time: open the KOReader menu, go to the **Search Tab** (magnifying glass icon) -> **`kokomga`** -> **Options** -> toggle **Auto RTL for Komga books**.
+* **Customizable**: You can enable or disable this automatic behavior at any time: open the KOReader menu, go to the **Search Tab** (magnifying glass icon) -> **`kokomga`** -> **Sync & Reading** -> toggle **Auto RTL for Komga books**.
 
 ---
 
-## 2. Side-Loaded Book Matching
+## 2. Only List Writers as Authors
+
+For comics with large creative teams (pencillers, inkers, colorists, letterers, etc.), you can limit author metadata to writers only:
+
+* Go to **`kokomga` → Display & Appearance → Only list writers as authors**.
+* When enabled, a book's author list comes from Komga's `writer` role only (falling back to all authors if a book has no credited writer). Applies to downloaded metadata, the browser list view, and Bookshelf.
+
+---
+
+## 3. Side-Loaded Book Matching
 
 If you already have books manually copied (side-loaded) to your e-reader, you can link them directly to their corresponding entries on your Komga server.
 
@@ -21,7 +30,7 @@ If you already have books manually copied (side-loaded) to your e-reader, you ca
 
 ---
 
-## 3. KOReader Dispatcher Actions & Gestures
+## 4. KOReader Dispatcher Actions & Gestures
 
 The plugin registers global KOReader Dispatcher actions. This allows you to bind these shortcuts to swipe gestures, corner taps, keyboard hotkeys, or profiles:
 

@@ -48,8 +48,12 @@ A series or collection opened from a filtered shelf keeps its read-status filter
 * **Series badges**: they follow Bookshelf's folder badge settings, like a folder on your device. With badges on, each series shows its book count; with the "finished of total" format, books read out of the total (e.g. **8/12**).
 * **Read state**: a fully read series is marked finished, like a finished book. With Bookshelf's **Fade finished books** on, both fade.
 * **Books** show their Komga cover, read progress, and a tick once they are downloaded. Their summary appears in the card at the top of the screen — or the series' summary, when a chapter has none of its own.
-* **Books not downloaded yet**: the first tap previews the book at the top of the screen. Tap it again, or long-press it, to open its details with a **Download & Open** button. The download goes through `kokomga`, so the book is linked to Komga for progress sync and the next-chapter flow.
+* **Books not downloaded yet**: the first tap previews the book at the top of the screen. Tap it again, or long-press it, to open its details with a **Download & Open** button. The download goes through `kokomga`, so the book is linked to Komga for progress sync, automatic AVIF conversion when needed, and the next-chapter flow.
 * **Downloaded books** open like any other book on your device.
+* **Marking as Read / Unread**:
+  * **Books**: long-press any Komga book to open its details dialog and tap **Mark as Read** or **Mark as Unread**.
+  * **Series**: long-press any Komga series folder tile (in Covers or List view) to open the series or choose **Mark Series as Read** / **Mark Series as Unread**.
+  * Read-status changes update your Komga server, local KOReader `.sdr` sidecars (for downloaded books), and Bookshelf's cached badges and counts immediately.
 
 ---
 
